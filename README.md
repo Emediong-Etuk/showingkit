@@ -34,6 +34,18 @@ Public: `/` `/how-it-works` `/features` `/pricing` `/cities` `/guides` `/sample-
 
 App: `/app` `/app/showings` `/app/showings/new` `/app/showings/:id/{script,evidence,brief,texts}` `/app/compare` `/app/templates` `/app/dealbreakers` `/app/calendar` `/app/glossary` `/app/settings`
 
+## How it was built
+
+**1. The base.** The project uses TanStack Start with file-based routes, Tailwind and a set of shared interface components. Public pages and app pages have separate layouts.
+
+**2. The knowledge.** City rules, room-by-room shot lists, a glossary and long guides were written as data files, so the advice can be changed without touching the screens.
+
+**3. The "agent" is a set of rules.** [`src/lib/agent.ts`](src/lib/agent.ts) doesn't call an AI model. It looks for risky listing words such as "flex" or "garden level", then builds the timed route, the brief and the messages from the city rules and your deal-breakers. The same visit always gives the same brief.
+
+**4. The visit flow.** Filing a showing, following the script, adding evidence and reading the brief share one store that is saved in the browser.
+
+**5. Realistic examples.** Four sample homes let visitors see a finished brief straight away. Their pictures are drawings bundled with the app, so they always load.
+
 ## License
 
 Private demo. Not for production legal advice.
